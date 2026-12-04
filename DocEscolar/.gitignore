@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.local
+src-tauri/target/
+src-tauri/gen/
+*.exe
+.DS_Store
+Thumbs.db

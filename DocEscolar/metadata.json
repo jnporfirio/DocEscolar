@@ -1,0 +1,8 @@
+
+{
+  "name": "DocEscolar — Controle de Documentação Escolar",
+  "description": "Aplicativo de secretaria escolar para cadastro de alunos por turma, controle de entrega de documentos com data e hora, registro de ocorrências e exportação para Excel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

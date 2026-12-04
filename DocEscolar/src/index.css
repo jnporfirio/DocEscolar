@@ -1,0 +1,213 @@
+
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --app-bg: #e8eef7;
+  --app-surface: #f8fafd;
+  --app-surface-muted: #eef3fa;
+  --app-header-bg: #f3f7fc;
+  --app-sidebar-bg: #0f172a;
+  --app-sidebar-border: #1e293b;
+  --app-border: #cbd6e6;
+  --app-text: #0f172a;
+  --app-text-muted: #475569;
+  --app-accent: #1d4ed8;
+  --app-accent-hover: #1e40af;
+  --app-accent-soft: rgba(29, 78, 216, 0.11);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color-scheme: light;
+    background-color: var(--app-bg);
+    color: var(--app-text);
+  }
+
+  html[data-dark="true"] {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--app-bg);
+    color: var(--app-text);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Theme surface helpers (zero-JS-overhead CSS variable mapping) */
+.theme-canvas {
+  background-color: var(--app-bg);
+  color: var(--app-text);
+}
+
+.theme-surface {
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+.theme-surface-muted {
+  background-color: var(--app-surface-muted);
+  border-color: var(--app-border);
+}
+
+.theme-header {
+  background-color: var(--app-header-bg);
+  border-color: var(--app-border);
+}
+
+.theme-sidebar {
+  background-color: var(--app-sidebar-bg);
+  border-color: var(--app-sidebar-border);
+}
+
+.theme-accent-btn {
+  background-color: var(--app-accent);
+  color: #ffffff;
+}
+
+.theme-accent-btn:hover:not(:disabled) {
+  background-color: var(--app-accent-hover);
+}
+
+.theme-accent-text {
+  color: var(--app-accent);
+}
+
+.theme-accent-soft {
+  background-color: var(--app-accent-soft);
+}
+
+/* Comfortable dark-mode adaptation for Tailwind slate utility classes inside theme-canvas */
+html[data-dark="true"] .theme-canvas .bg-white {
+  background-color: var(--app-surface);
+}
+
+html[data-dark="true"] .theme-canvas .bg-slate-50,
+html[data-dark="true"] .theme-canvas .bg-slate-50\/80,
+html[data-dark="true"] .theme-canvas .bg-slate-50\/70,
+html[data-dark="true"] .theme-canvas .bg-slate-50\/50 {
+  background-color: var(--app-surface-muted);
+}
+
+html[data-dark="true"] .theme-canvas .bg-slate-100 {
+  background-color: #24324a;
+}
+
+html[data-dark="true"] .theme-canvas .bg-slate-200 {
+  background-color: #2d3e59;
+}
+
+html[data-dark="true"] .theme-canvas .hover\:bg-slate-50:hover,
+html[data-dark="true"] .theme-canvas .hover\:bg-slate-100:hover {
+  background-color: #212f46;
+}
+
+html[data-dark="true"] .theme-canvas .border-slate-200,
+html[data-dark="true"] .theme-canvas .border-slate-300,
+html[data-dark="true"] .theme-canvas .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--app-border);
+}
+
+html[data-dark="true"] .theme-canvas .text-slate-900,
+html[data-dark="true"] .theme-canvas .text-slate-800 {
+  color: #f1f5f9;
+}
+
+html[data-dark="true"] .theme-canvas .text-slate-700,
+html[data-dark="true"] .theme-canvas .text-slate-600 {
+  color: #cbd5e1;
+}
+
+html[data-dark="true"] .theme-canvas .text-slate-500,
+html[data-dark="true"] .theme-canvas .text-slate-400 {
+  color: #94a3b8;
+}
+
+html[data-dark="true"] .theme-canvas .bg-emerald-50\/50,
+html[data-dark="true"] .theme-canvas .bg-emerald-50 {
+  background-color: rgba(21, 128, 61, 0.16);
+}
+
+html[data-dark="true"] .theme-canvas .border-emerald-200 {
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+html[data-dark="true"] .theme-canvas .text-emerald-800,
+html[data-dark="true"] .theme-canvas .text-emerald-700 {
+  color: #86efac;
+}
+
+html[data-dark="true"] .theme-canvas .bg-amber-50,
+html[data-dark="true"] .theme-canvas .bg-amber-50\/60,
+html[data-dark="true"] .theme-canvas .bg-amber-50\/45,
+html[data-dark="true"] .theme-canvas .bg-amber-50\/40 {
+  background-color: rgba(180, 83, 9, 0.18);
+}
+
+html[data-dark="true"] .theme-canvas .border-amber-200,
+html[data-dark="true"] .theme-canvas .border-amber-300 {
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+html[data-dark="true"] .theme-canvas .text-amber-900,
+html[data-dark="true"] .theme-canvas .text-amber-800 {
+  color: #fcd34d;
+}
+
+html[data-dark="true"] .theme-canvas .bg-blue-50,
+html[data-dark="true"] .theme-canvas .bg-blue-50\/80,
+html[data-dark="true"] .theme-canvas .bg-blue-50\/60,
+html[data-dark="true"] .theme-canvas .bg-blue-50\/50 {
+  background-color: rgba(59, 130, 246, 0.18);
+}
+
+html[data-dark="true"] .theme-canvas .border-blue-200 {
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+html[data-dark="true"] .theme-canvas .text-blue-900,
+html[data-dark="true"] .theme-canvas .text-blue-800,
+html[data-dark="true"] .theme-canvas .text-blue-700 {
+  color: #93c5fd;
+}
+
+html[data-dark="true"] .theme-canvas .bg-red-50,
+html[data-dark="true"] .theme-canvas .bg-red-50\/50 {
+  background-color: rgba(185, 28, 28, 0.2);
+}
+
+html[data-dark="true"] .theme-canvas .border-red-200 {
+  border-color: rgba(248, 113, 113, 0.38);
+}
+
+html[data-dark="true"] .theme-canvas .text-red-900,
+html[data-dark="true"] .theme-canvas .text-red-800,
+html[data-dark="true"] .theme-canvas .text-red-700 {
+  color: #fca5a5;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
+

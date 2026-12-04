@@ -1,0 +1,27 @@
+[package]
+name = "docescolar"
+version = "1.4.0"
+description = "DocEscolar — Controle de Documentação Escolar"
+authors = ["Jonathan Porfírio"]
+edition = "2021"
+
+# O DocEscolar é um app só de tela (frontend): nenhum comando Rust é
+# necessário. Por isso não há dependências além do próprio Tauri.
+# Versões fixas e verificadas no crates.io em 04/12/2026:
+# - tauri 2.13.0 (depende de tauri-build ^2.8.0)
+# - tauri-build 2.8.0 (não existe 2.13.0 desse pacote)
+[build-dependencies]
+tauri-build = { version = "=2.8.0", features = [] }
+
+[dependencies]
+tauri = { version = "=2.13.0", features = [] }
+# Plugins do Tauri (Bug 7 — janelinha de salvar do Windows):
+# - tauri-plugin-dialog 2.9.0: diálogo nativo de salvar arquivo
+# - tauri-plugin-fs 2.8.0: escrever o arquivo no lugar escolhido
+# Versões fixas e verificadas no crates.io em 04/12/2026.
+tauri-plugin-dialog = { version = "=2.9.0", features = [] }
+tauri-plugin-fs = { version = "=2.8.0", features = [] }
+
+[lib]
+name = "docescolar_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]

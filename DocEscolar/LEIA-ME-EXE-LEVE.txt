@@ -1,0 +1,56 @@
+DocEscolar — Como gerar o .EXE LEVE
+=====================================
+
+O que é isto?
+-------------
+É o DocEscolar como programa do Windows.
+Ele é leve, uns 5 a 10 MB.
+
+Como gerar o .EXE — só 2 passos
+--------------------------------
+1. Extraia esta pasta.
+   (Botão direito no .zip > Extrair tudo)
+
+2. Dê dois cliques no arquivo:
+   GERAR-EXE-LEVE.bat
+
+   Espere. Na primeira vez demora uns minutos.
+   No fim, ele abre a pasta com o arquivo:
+   DocEscolar.exe
+
+   Pronto. É só esse arquivo que você precisa.
+   Copie ele para a Área de Trabalho, se quiser.
+
+O que o .bat vai pedir na primeira vez
+--------------------------------------
+Ele pode pedir para instalar 3 coisas, uma de cada vez.
+Instale, feche o .bat e abra ele de novo:
+
+1. Node — é o programa que monta o DocEscolar.
+   Se o .bat abrir o site do Node, baixe o botão verde (LTS),
+   instale, REINICIE o computador e abra o .bat de novo.
+
+2. Rust — o .bat instala sozinho. É só esperar.
+
+3. Build Tools — é uma ferramenta da Microsoft.
+   Se o .bat abrir o site dela, instale marcando
+   "Desenvolvimento para desktop com C++".
+   Depois, abra o .bat de novo.
+
+Se o .bat só abrir o site do Node
+---------------------------------
+Isso quer dizer que o Windows não está achando o Node,
+mesmo ele estando instalado. Faz assim:
+
+1. Fecha o .bat.
+2. Reinicia o computador.
+3. Abre o .bat de novo.
+
+Se ainda abrir o site, abre o menu Iniciar, escreve cmd,
+aperta Enter, escreve node -v e aperta Enter.
+Me manda o que apareceu na tela, que eu te digo o próximo passo.
+
+Se der outro erro
+----------------
+Tira um print da tela preta e me manda.
+Não fecha a janela antes de tirar o print.
